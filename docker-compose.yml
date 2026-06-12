@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: lowert-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: lowert
+
+  api:
+    build: .
+    container_name: lowert-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongodb
+    environment:
+      MODE: "Production"
+      HTTP_PORT: "3000"
+      DB: "mongodb://mongodb:27017/lowert"
+      BASE_URL: "http://localhost:3000"
+      MASTER_APPLICATION_KEY: "${MASTER_APPLICATION_KEY:-change-me-key}"
+      MASTER_APPLICATION_SECRET: "${MASTER_APPLICATION_SECRET:-change-me-secret}"
+      MASTER_USER_EMAIL: "${MASTER_USER_EMAIL:-admin@lowert.local}"
+      MASTER_USER_PASSWORD: "${MASTER_USER_PASSWORD:-Admin@123456}"
+      EMAIL_SERVICE: "${EMAIL_SERVICE:-smtp.fastmail.com}"
+      EMAIL_PORT: "${EMAIL_PORT:-465}"
+      EMAIL_USER: "${EMAIL_USER:-}"
+      EMAIL_PASS: "${EMAIL_PASS:-}"
+      EMAIL_FROM: "${EMAIL_FROM:-noreply@lowert.local}"
+      DEFAULT_OTP: "333333"
+      VERSION: "2.0.0"
+      POWERED_BY: "Lowert"
+    volumes:
+      - uploads:/app/uploads
+      - logs:/app/logs
+
+volumes:
+  mongo-data:
+  uploads:
+  logs:

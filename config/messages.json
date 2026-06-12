@@ -1,0 +1,920 @@
+[
+    {
+        "code": "0000",
+        "http_code": 404,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "The requested resource was not found on this server.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "The requested resource was not found."
+            },
+            {
+                "language": "ar",
+                "message": "المورد المطلوب غير موجود."
+            }
+        ]
+    },
+    {
+        "code": "1200",
+        "http_code": 200,
+        "is_error": false,
+        "is_technical_error": false,
+        "developer_message": "Request completed successfully.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Operation completed successfully."
+            },
+            {
+                "language": "ar",
+                "message": "تمت العملية بنجاح."
+            }
+        ]
+    },
+    {
+        "code": "1408",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": true,
+        "developer_message": "Invalid JSON format in request body.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Invalid request format."
+            },
+            {
+                "language": "ar",
+                "message": "تنسيق الطلب غير صحيح."
+            }
+        ]
+    },
+    {
+        "code": "1422",
+        "http_code": 401,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Application not found with the provided key.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Invalid application credentials."
+            },
+            {
+                "language": "ar",
+                "message": "بيانات التطبيق غير صحيحة."
+            }
+        ]
+    },
+    {
+        "code": "1423",
+        "http_code": 401,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Application secret does not match.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Invalid application credentials."
+            },
+            {
+                "language": "ar",
+                "message": "بيانات التطبيق غير صحيحة."
+            }
+        ]
+    },
+    {
+        "code": "1424",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Missing required parameters.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Please provide all required information."
+            },
+            {
+                "language": "ar",
+                "message": "يرجى تقديم جميع المعلومات المطلوبة."
+            }
+        ]
+    },
+    {
+        "code": "1425",
+        "http_code": 409,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "User with this email already exists.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "An account with this email already exists."
+            },
+            {
+                "language": "ar",
+                "message": "يوجد حساب بالفعل بهذا البريد الإلكتروني."
+            }
+        ]
+    },
+    {
+        "code": "1430",
+        "http_code": 401,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Application key and secret are required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Application credentials are required."
+            },
+            {
+                "language": "ar",
+                "message": "بيانات اعتماد التطبيق مطلوبة."
+            }
+        ]
+    },
+    {
+        "code": "1432",
+        "http_code": 404,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "User not found.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "User not found."
+            },
+            {
+                "language": "ar",
+                "message": "المستخدم غير موجود."
+            }
+        ]
+    },
+    {
+        "code": "1433",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "No active OTP found for this user.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "No verification code found. Please request a new one."
+            },
+            {
+                "language": "ar",
+                "message": "لا يوجد رمز تحقق. يرجى طلب رمز جديد."
+            }
+        ]
+    },
+    {
+        "code": "1434",
+        "http_code": 401,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Invalid password or OTP code.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Invalid credentials. Please try again."
+            },
+            {
+                "language": "ar",
+                "message": "بيانات الدخول غير صحيحة. حاول مرة أخرى."
+            }
+        ]
+    },
+    {
+        "code": "1435",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "OTP code has expired.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Verification code has expired. Please request a new one."
+            },
+            {
+                "language": "ar",
+                "message": "انتهت صلاحية رمز التحقق. يرجى طلب رمز جديد."
+            }
+        ]
+    },
+    {
+        "code": "1436",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Refresh token is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Refresh token is required."
+            },
+            {
+                "language": "ar",
+                "message": "رمز التحديث مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1437",
+        "http_code": 401,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Invalid or expired refresh token.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Session expired. Please login again."
+            },
+            {
+                "language": "ar",
+                "message": "انتهت الجلسة. يرجى تسجيل الدخول مرة أخرى."
+            }
+        ]
+    },
+    {
+        "code": "1447",
+        "http_code": 401,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Unable to authenticate. No valid token provided.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Authentication failed. Please login."
+            },
+            {
+                "language": "ar",
+                "message": "فشل التحقق من الهوية. يرجى تسجيل الدخول."
+            }
+        ]
+    },
+    {
+        "code": "1448",
+        "http_code": 404,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Resource not found.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Resource not found."
+            },
+            {
+                "language": "ar",
+                "message": "المورد غير موجود."
+            }
+        ]
+    },
+    {
+        "code": "1449",
+        "http_code": 404,
+        "is_error": true,
+        "is_technical_error": true,
+        "developer_message": "No permission definition found for this path and method.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Access denied."
+            },
+            {
+                "language": "ar",
+                "message": "تم رفض الوصول."
+            }
+        ]
+    },
+    {
+        "code": "1450",
+        "http_code": 403,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "You do not have permission to access this resource.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "You do not have permission to perform this action."
+            },
+            {
+                "language": "ar",
+                "message": "ليس لديك صلاحية للقيام بهذا الإجراء."
+            }
+        ]
+    },
+    {
+        "code": "1451",
+        "http_code": 401,
+        "is_error": true,
+        "is_technical_error": true,
+        "developer_message": "Token validation failed: invalid signature, expired, or malformed.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Session expired or invalid. Please login again."
+            },
+            {
+                "language": "ar",
+                "message": "انتهت الجلسة أو غير صالحة. يرجى تسجيل الدخول مرة أخرى."
+            }
+        ]
+    },
+    {
+        "code": "1460",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "No password set for this account.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "This account does not have a password set."
+            },
+            {
+                "language": "ar",
+                "message": "هذا الحساب ليس لديه كلمة مرور."
+            }
+        ]
+    },
+    {
+        "code": "1461",
+        "http_code": 429,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Account is temporarily locked due to too many failed attempts.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Account temporarily locked. Please try again later."
+            },
+            {
+                "language": "ar",
+                "message": "الحساب مقفل مؤقتاً. يرجى المحاولة لاحقاً."
+            }
+        ]
+    },
+    {
+        "code": "1462",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Password does not meet security requirements.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Password must be at least 8 characters with upper, lower, number, and special character."
+            },
+            {
+                "language": "ar",
+                "message": "كلمة المرور يجب أن تكون 8 أحرف على الأقل وتحتوي على حرف كبير وصغير ورقم ورمز خاص."
+            }
+        ]
+    },
+    {
+        "code": "1463",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": true,
+        "developer_message": "File upload failed.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "File upload failed. Please try again."
+            },
+            {
+                "language": "ar",
+                "message": "فشل رفع الملف. يرجى المحاولة مرة أخرى."
+            }
+        ]
+    },
+    {
+        "code": "1464",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "No file was provided for upload.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Please select a file to upload."
+            },
+            {
+                "language": "ar",
+                "message": "يرجى اختيار ملف للرفع."
+            }
+        ]
+    },
+    {
+        "code": "1500",
+        "http_code": 500,
+        "is_error": true,
+        "is_technical_error": true,
+        "developer_message": "An unexpected error occurred.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "An unexpected error occurred. Please try again later."
+            },
+            {
+                "language": "ar",
+                "message": "حدث خطأ غير متوقع. يرجى المحاولة لاحقاً."
+            }
+        ]
+    },
+    {
+        "code": "1541",
+        "http_code": 401,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Application access token is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Application access token is required."
+            },
+            {
+                "language": "ar",
+                "message": "رمز وصول التطبيق مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1542",
+        "http_code": 401,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "User access token is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "User access token is required."
+            },
+            {
+                "language": "ar",
+                "message": "رمز وصول المستخدم مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1560",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "TOTP 2FA is not set up for this account.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Two-factor authentication is not configured. Please set it up first."
+            },
+            {
+                "language": "ar",
+                "message": "المصادقة الثنائية غير مفعلة. يرجى إعدادها أولاً."
+            }
+        ]
+    },
+    {
+        "code": "1561",
+        "http_code": 500,
+        "is_error": true,
+        "is_technical_error": true,
+        "developer_message": "TOTP secret not found. Please set up 2FA again.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Authentication error. Please set up two-factor authentication again."
+            },
+            {
+                "language": "ar",
+                "message": "خطأ في المصادقة. يرجى إعداد المصادقة الثنائية مرة أخرى."
+            }
+        ]
+    },
+    {
+        "code": "1452",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Application name is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Application name is required."
+            },
+            {
+                "language": "ar",
+                "message": "اسم التطبيق مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1453",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Application description is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Application description is required."
+            },
+            {
+                "language": "ar",
+                "message": "وصف التطبيق مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1454",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Application group is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Application group is required."
+            },
+            {
+                "language": "ar",
+                "message": "مجموعة التطبيق مطلوبة."
+            }
+        ]
+    },
+    {
+        "code": "1455",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Credential key is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Credential key is required."
+            },
+            {
+                "language": "ar",
+                "message": "مفتاح الاعتماد مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1456",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Credential secret is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Credential secret is required."
+            },
+            {
+                "language": "ar",
+                "message": "رمز الاعتماد السري مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1458",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "At least one credential pair is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "At least one credential pair is required."
+            },
+            {
+                "language": "ar",
+                "message": "مطلوب زوج واحد على الأقل من بيانات الاعتماد."
+            }
+        ]
+    },
+    {
+        "code": "1459",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Group name is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Group name is required."
+            },
+            {
+                "language": "ar",
+                "message": "اسم المجموعة مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1465",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Permission name is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Permission name is required."
+            },
+            {
+                "language": "ar",
+                "message": "اسم الصلاحية مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1466",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Permission path is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Permission path is required."
+            },
+            {
+                "language": "ar",
+                "message": "مسار الصلاحية مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1467",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Permission type is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Permission type is required."
+            },
+            {
+                "language": "ar",
+                "message": "نوع الصلاحية مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1468",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Permission method is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Permission method is required."
+            },
+            {
+                "language": "ar",
+                "message": "طريقة الصلاحية مطلوبة."
+            }
+        ]
+    },
+    {
+        "code": "1469",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Permission key is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Permission key is required."
+            },
+            {
+                "language": "ar",
+                "message": "مفتاح الصلاحية مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1470",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Token identity is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Token identity is required."
+            },
+            {
+                "language": "ar",
+                "message": "هوية الرمز مطلوبة."
+            }
+        ]
+    },
+    {
+        "code": "1471",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Token type must be 'applications' or 'users'.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Token type is invalid."
+            },
+            {
+                "language": "ar",
+                "message": "نوع الرمز غير صالح."
+            }
+        ]
+    },
+    {
+        "code": "1472",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "User full name is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Full name is required."
+            },
+            {
+                "language": "ar",
+                "message": "الاسم الكامل مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1473",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Refresh token is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Refresh token is required."
+            },
+            {
+                "language": "ar",
+                "message": "رمز التحديث مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1474",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Token expiration date is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Token expiration is required."
+            },
+            {
+                "language": "ar",
+                "message": "تاريخ انتهاء الرمز مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1475",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "User group is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "User group is required."
+            },
+            {
+                "language": "ar",
+                "message": "مجموعة المستخدم مطلوبة."
+            }
+        ]
+    },
+    {
+        "code": "1501",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "OTP user is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "User reference is required."
+            },
+            {
+                "language": "ar",
+                "message": "مرجع المستخدم مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1502",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "OTP code is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Verification code is required."
+            },
+            {
+                "language": "ar",
+                "message": "رمز التحقق مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1503",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "OTP usage type is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Verification type is required."
+            },
+            {
+                "language": "ar",
+                "message": "نوع التحقق مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1504",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "OTP expiration date is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Expiration date is required."
+            },
+            {
+                "language": "ar",
+                "message": "تاريخ الانتهاء مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1601",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Webhook name is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Webhook name is required."
+            },
+            {
+                "language": "ar",
+                "message": "اسم الـ webhook مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1602",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "Webhook URL is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "Webhook URL is required."
+            },
+            {
+                "language": "ar",
+                "message": "رابط الـ webhook مطلوب."
+            }
+        ]
+    },
+    {
+        "code": "1603",
+        "http_code": 400,
+        "is_error": true,
+        "is_technical_error": false,
+        "developer_message": "At least one webhook event is required.",
+        "user_message": [
+            {
+                "language": "en",
+                "message": "At least one event is required."
+            },
+            {
+                "language": "ar",
+                "message": "مطلوب حدث واحد على الأقل."
+            }
+        ]
+    }
+]

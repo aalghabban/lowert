@@ -1,0 +1,900 @@
+{
+    "_meta": {
+        "description": "Lowert seed data. Modify this file to add your own default records. On each deployment, the system checks and inserts only missing records. Update existing records by removing them from collections temporarily or adding migration logic.",
+        "version": "2.0.0",
+        "note": "Add your own custom entities as new top-level arrays. The bootstrap will process them if you register them in controllers/init.js."
+    },
+    "groups": [
+        {
+            "name": "master",
+            "description": "Full system access — master application and super admin",
+            "key": "master",
+            "permissions": [
+                "health.detailed",
+                "handshake",
+                "uploads",
+                "auth.register",
+                "auth.login",
+                "auth.login.otp",
+                "auth.login.otp.verify",
+                "auth.forgot.password",
+                "auth.reset.password",
+                "auth.logout",
+                "users.get.my.profile",
+                "users.update.my.profile",
+                "users.change.password",
+                "users.get",
+                "tokens.create",
+                "tokens.refresh",
+                "applications.create",
+                "applications.get",
+                "applications.get.by.id",
+                "applications.update",
+                "applications.regenerate.credentials",
+                "applications.toggle.status",
+                "applications.delete",
+                "permissions.get",
+                "groups.create",
+                "groups.get.by.id",
+                "groups.update",
+                "groups.delete",
+                "permissions.create",
+                "permissions.get.by.id",
+                "permissions.update",
+                "permissions.delete",
+                "users.create",
+                "users.get.by.id",
+                "users.update",
+                "users.delete",
+                "groups.get",
+                "settings.get",
+                "settings.get.version",
+                "users.search",
+                "auth.verify.email",
+                "auth.send.verification",
+                "sessions.list",
+                "sessions.revoke",
+                "auth.2fa.status",
+                "auth.2fa.setup",
+                "auth.2fa.verify",
+                "auth.2fa.disable",
+                "auth.2fa.login",
+                "webhooks.create",
+                "webhooks.get",
+                "webhooks.get.by.id",
+                "webhooks.update",
+                "webhooks.delete"
+            ],
+            "is_active": true,
+            "is_deleted": false,
+            "is_listed": false
+        },
+        {
+            "name": "administrators",
+            "description": "User and application management, read-only access to permissions and groups",
+            "key": "administrators",
+            "permissions": [
+                "health.detailed",
+                "handshake",
+                "uploads",
+                "auth.register",
+                "auth.login",
+                "auth.login.otp",
+                "auth.login.otp.verify",
+                "auth.forgot.password",
+                "auth.reset.password",
+                "auth.logout",
+                "tokens.create",
+                "tokens.refresh",
+                "applications.create",
+                "applications.get",
+                "applications.get.by.id",
+                "applications.update",
+                "applications.delete",
+                "applications.regenerate.credentials",
+                "applications.toggle.status",
+                "users.get",
+                "users.create",
+                "users.get.by.id",
+                "users.update",
+                "users.delete",
+                "users.get.my.profile",
+                "users.update.my.profile",
+                "users.change.password",
+                "permissions.get",
+                "groups.get",
+                "settings.get",
+                "settings.get.version",
+                "users.search",
+                "auth.verify.email",
+                "auth.send.verification",
+                "sessions.list",
+                "sessions.revoke",
+                "auth.2fa.status",
+                "auth.2fa.setup",
+                "auth.2fa.verify",
+                "auth.2fa.disable",
+                "webhooks.create",
+                "webhooks.get",
+                "webhooks.get.by.id",
+                "webhooks.update",
+                "webhooks.delete"
+            ],
+            "is_active": true,
+            "is_deleted": false,
+            "is_listed": false
+        },
+        {
+            "name": "developers",
+            "description": "API application development and management",
+            "key": "developers",
+            "permissions": [
+                "handshake",
+                "uploads",
+                "auth.register",
+                "auth.login",
+                "auth.login.otp",
+                "auth.login.otp.verify",
+                "auth.forgot.password",
+                "auth.reset.password",
+                "auth.logout",
+                "tokens.create",
+                "tokens.refresh",
+                "applications.create",
+                "applications.get",
+                "applications.get.by.id",
+                "applications.update",
+                "applications.regenerate.credentials",
+                "applications.toggle.status",
+                "users.get.my.profile",
+                "users.update.my.profile",
+                "users.change.password"
+            ],
+            "is_active": true,
+            "is_deleted": false,
+            "is_listed": false
+        },
+        {
+            "name": "consumers",
+            "description": "End user access — personal profile management",
+            "key": "consumers",
+            "permissions": [
+                "handshake",
+                "uploads",
+                "auth.register",
+                "auth.login",
+                "auth.login.otp",
+                "auth.login.otp.verify",
+                "auth.forgot.password",
+                "auth.reset.password",
+                "auth.logout",
+                "tokens.create",
+                "tokens.refresh",
+                "users.get.my.profile",
+                "users.update.my.profile",
+                "users.change.password",
+                "sessions.list",
+                "sessions.revoke",
+                "auth.2fa.status",
+                "auth.2fa.setup",
+                "auth.2fa.verify",
+                "auth.2fa.disable",
+                "webhooks.create",
+                "webhooks.get",
+                "webhooks.get.by.id",
+                "webhooks.update",
+                "webhooks.delete",
+                "auth.send.verification",
+                "auth.verify.email"
+            ],
+            "is_active": true,
+            "is_deleted": false,
+            "is_listed": true
+        }
+    ],
+    "permissions": [
+        {
+            "name": "Health Check",
+            "description": "Detailed server health including uptime and memory",
+            "path": "/apis/health",
+            "group": "System",
+            "method": "GET",
+            "type": [
+                "Applications"
+            ],
+            "key": "health.detailed",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Handshake",
+            "description": "Health check endpoint",
+            "path": "/apis/handshake",
+            "group": "System",
+            "method": "GET",
+            "type": [
+                "Applications"
+            ],
+            "key": "handshake",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Upload File",
+            "description": "Upload files to the server",
+            "path": "/apis/uploads",
+            "group": "System",
+            "method": "POST",
+            "type": [
+                "Users"
+            ],
+            "key": "uploads",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "User Register",
+            "description": "Register a new user account",
+            "path": "/apis/auth/register",
+            "group": "Auth",
+            "method": "POST",
+            "type": [
+                "Applications"
+            ],
+            "key": "auth.register",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "User Login",
+            "description": "Login with email and password",
+            "path": "/apis/auth/login",
+            "group": "Auth",
+            "method": "POST",
+            "type": [
+                "Applications"
+            ],
+            "key": "auth.login",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Generate Login OTP",
+            "description": "Generate an OTP for passwordless login",
+            "path": "/apis/auth/otp",
+            "group": "Auth",
+            "method": "POST",
+            "type": [
+                "Applications"
+            ],
+            "key": "auth.login.otp",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Verify Login OTP",
+            "description": "Verify OTP and receive access token",
+            "path": "/apis/auth/otp/verify",
+            "group": "Auth",
+            "method": "POST",
+            "type": [
+                "Applications"
+            ],
+            "key": "auth.login.otp.verify",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Forgot Password",
+            "description": "Request password reset OTP",
+            "path": "/apis/auth/forgot-password",
+            "group": "Auth",
+            "method": "POST",
+            "type": [
+                "Applications"
+            ],
+            "key": "auth.forgot.password",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Reset Password",
+            "description": "Reset password using OTP",
+            "path": "/apis/auth/reset-password",
+            "group": "Auth",
+            "method": "POST",
+            "type": [
+                "Applications"
+            ],
+            "key": "auth.reset.password",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Logout",
+            "description": "Invalidate current access token",
+            "path": "/apis/auth/logout",
+            "group": "Auth",
+            "method": "POST",
+            "type": [
+                "Users"
+            ],
+            "key": "auth.logout",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Get My Profile",
+            "description": "Get the current user's profile",
+            "path": "/apis/user",
+            "group": "Users",
+            "method": "GET",
+            "type": [
+                "Users"
+            ],
+            "key": "users.get.my.profile",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Update My Profile",
+            "description": "Update the current user's profile",
+            "path": "/apis/user",
+            "group": "Users",
+            "method": "PUT",
+            "type": [
+                "Users"
+            ],
+            "key": "users.update.my.profile",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Change Password",
+            "description": "Change password (requires current password)",
+            "path": "/apis/user/password",
+            "group": "Users",
+            "method": "PUT",
+            "type": [
+                "Users"
+            ],
+            "key": "users.change.password",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Get All Users",
+            "description": "List all users (admin)",
+            "path": "/apis/users",
+            "group": "Users",
+            "method": "GET",
+            "type": [
+                "Users"
+            ],
+            "key": "users.get",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Create Token",
+            "description": "Create access and refresh tokens",
+            "path": "/apis/tokens",
+            "group": "Tokens",
+            "method": "POST",
+            "type": [
+                "Applications"
+            ],
+            "key": "tokens.create",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Refresh Token",
+            "description": "Refresh an access token using a refresh token",
+            "path": "/apis/tokens/refresh",
+            "group": "Tokens",
+            "method": "POST",
+            "type": [
+                "Applications"
+            ],
+            "key": "tokens.refresh",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Create Application",
+            "description": "Register a new API application",
+            "path": "/apis/applications",
+            "group": "Applications",
+            "method": "POST",
+            "type": [
+                "Users"
+            ],
+            "key": "applications.create",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Get Applications",
+            "description": "List all applications",
+            "path": "/apis/applications",
+            "group": "Applications",
+            "method": "GET",
+            "type": [
+                "Users"
+            ],
+            "key": "applications.get",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Get Application By ID",
+            "description": "Get application details by ID",
+            "path": "/apis/applications/:id",
+            "group": "Applications",
+            "method": "GET",
+            "type": [
+                "Users"
+            ],
+            "key": "applications.get.by.id",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Update Application",
+            "description": "Update an application",
+            "path": "/apis/applications/:id",
+            "group": "Applications",
+            "method": "PUT",
+            "type": [
+                "Users"
+            ],
+            "key": "applications.update",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Regenerate Credentials",
+            "description": "Regenerate API key and secret for an application",
+            "path": "/apis/applications/:id/regenerate",
+            "group": "Applications",
+            "method": "POST",
+            "type": [
+                "Users"
+            ],
+            "key": "applications.regenerate.credentials",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Toggle Application Status",
+            "description": "Activate or deactivate an application",
+            "path": "/apis/applications/:id/status",
+            "group": "Applications",
+            "method": "PATCH",
+            "type": [
+                "Users"
+            ],
+            "key": "applications.toggle.status",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Delete Application",
+            "description": "Delete an application",
+            "path": "/apis/applications/:id",
+            "group": "Applications",
+            "method": "DELETE",
+            "type": [
+                "Users"
+            ],
+            "key": "applications.delete",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Get Permissions",
+            "description": "List all permissions",
+            "path": "/apis/permissions",
+            "group": "Permissions",
+            "method": "GET",
+            "type": [
+                "Users"
+            ],
+            "key": "permissions.get",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Create Group",
+            "description": "Create a new RBAC group",
+            "path": "/apis/groups",
+            "group": "Groups",
+            "method": "POST",
+            "type": [
+                "Users"
+            ],
+            "key": "groups.create",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Get Group By ID",
+            "description": "Get group details by ID",
+            "path": "/apis/groups/:id",
+            "group": "Groups",
+            "method": "GET",
+            "type": [
+                "Users"
+            ],
+            "key": "groups.get.by.id",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Update Group",
+            "description": "Update a group",
+            "path": "/apis/groups/:id",
+            "group": "Groups",
+            "method": "PUT",
+            "type": [
+                "Users"
+            ],
+            "key": "groups.update",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Delete Group",
+            "description": "Delete a group",
+            "path": "/apis/groups/:id",
+            "group": "Groups",
+            "method": "DELETE",
+            "type": [
+                "Users"
+            ],
+            "key": "groups.delete",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Create Permission",
+            "description": "Create a new permission",
+            "path": "/apis/permissions",
+            "group": "Permissions",
+            "method": "POST",
+            "type": [
+                "Users"
+            ],
+            "key": "permissions.create",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Get Permission By ID",
+            "description": "Get permission details by ID",
+            "path": "/apis/permissions/:id",
+            "group": "Permissions",
+            "method": "GET",
+            "type": [
+                "Users"
+            ],
+            "key": "permissions.get.by.id",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Update Permission",
+            "description": "Update a permission",
+            "path": "/apis/permissions/:id",
+            "group": "Permissions",
+            "method": "PUT",
+            "type": [
+                "Users"
+            ],
+            "key": "permissions.update",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Delete Permission",
+            "description": "Delete a permission",
+            "path": "/apis/permissions/:id",
+            "group": "Permissions",
+            "method": "DELETE",
+            "type": [
+                "Users"
+            ],
+            "key": "permissions.delete",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Create User",
+            "description": "Create a new user (admin)",
+            "path": "/apis/users",
+            "group": "Users",
+            "method": "POST",
+            "type": [
+                "Users"
+            ],
+            "key": "users.create",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Get User By ID",
+            "description": "Get user details by ID (admin)",
+            "path": "/apis/users/:id",
+            "group": "Users",
+            "method": "GET",
+            "type": [
+                "Users"
+            ],
+            "key": "users.get.by.id",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Update User",
+            "description": "Update a user (admin)",
+            "path": "/apis/users/:id",
+            "group": "Users",
+            "method": "PUT",
+            "type": [
+                "Users"
+            ],
+            "key": "users.update",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Delete User",
+            "description": "Delete a user (admin)",
+            "path": "/apis/users/:id",
+            "group": "Users",
+            "method": "DELETE",
+            "type": [
+                "Users"
+            ],
+            "key": "users.delete",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Search Users",
+            "description": "Search users by email, name, or phone (admin)",
+            "path": "/apis/users/search",
+            "group": "Users",
+            "method": "GET",
+            "type": [
+                "Users"
+            ],
+            "key": "users.search",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Get Groups",
+            "description": "List all groups",
+            "path": "/apis/groups",
+            "group": "Groups",
+            "method": "GET",
+            "type": [
+                "Users"
+            ],
+            "key": "groups.get",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Verify Email",
+            "description": "Verify email with OTP code",
+            "path": "/apis/auth/verify-email",
+            "group": "Auth",
+            "method": "POST",
+            "type": [
+                "Users"
+            ],
+            "key": "auth.verify.email",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Send Verification",
+            "description": "Request email verification code",
+            "path": "/apis/auth/send-verification",
+            "group": "Auth",
+            "method": "POST",
+            "type": [
+                "Users"
+            ],
+            "key": "auth.send.verification",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "List Sessions",
+            "description": "List active sessions",
+            "path": "/apis/sessions",
+            "group": "Sessions",
+            "method": "GET",
+            "type": [
+                "Users"
+            ],
+            "key": "sessions.list",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Revoke Session",
+            "description": "Revoke an active session",
+            "path": "/apis/sessions/:id",
+            "group": "Sessions",
+            "method": "DELETE",
+            "type": [
+                "Users"
+            ],
+            "key": "sessions.revoke",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "2FA Status",
+            "description": "Check TOTP 2FA status",
+            "path": "/apis/auth/2fa/status",
+            "group": "Auth",
+            "method": "GET",
+            "type": [
+                "Users"
+            ],
+            "key": "auth.2fa.status",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "2FA Setup",
+            "description": "Generate TOTP secret + QR code",
+            "path": "/apis/auth/2fa/setup",
+            "group": "Auth",
+            "method": "POST",
+            "type": [
+                "Users"
+            ],
+            "key": "auth.2fa.setup",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "2FA Verify",
+            "description": "Verify TOTP token and enable",
+            "path": "/apis/auth/2fa/verify",
+            "group": "Auth",
+            "method": "POST",
+            "type": [
+                "Users"
+            ],
+            "key": "auth.2fa.verify",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "2FA Disable",
+            "description": "Disable TOTP 2FA",
+            "path": "/apis/auth/2fa/disable",
+            "group": "Auth",
+            "method": "POST",
+            "type": [
+                "Users"
+            ],
+            "key": "auth.2fa.disable",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "2FA Login",
+            "description": "Complete login with TOTP",
+            "path": "/apis/auth/2fa/login",
+            "group": "Auth",
+            "method": "POST",
+            "type": [
+                "Applications"
+            ],
+            "key": "auth.2fa.login",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Create Webhook",
+            "description": "Register a new webhook",
+            "path": "/apis/webhooks",
+            "group": "Webhooks",
+            "method": "POST",
+            "type": [
+                "Users"
+            ],
+            "key": "webhooks.create",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "List Webhooks",
+            "description": "List registered webhooks",
+            "path": "/apis/webhooks",
+            "group": "Webhooks",
+            "method": "GET",
+            "type": [
+                "Users"
+            ],
+            "key": "webhooks.get",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Get Webhook",
+            "description": "Get webhook by ID",
+            "path": "/apis/webhooks/:id",
+            "group": "Webhooks",
+            "method": "GET",
+            "type": [
+                "Users"
+            ],
+            "key": "webhooks.get.by.id",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Update Webhook",
+            "description": "Update a webhook",
+            "path": "/apis/webhooks/:id",
+            "group": "Webhooks",
+            "method": "PUT",
+            "type": [
+                "Users"
+            ],
+            "key": "webhooks.update",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Delete Webhook",
+            "description": "Delete a webhook",
+            "path": "/apis/webhooks/:id",
+            "group": "Webhooks",
+            "method": "DELETE",
+            "type": [
+                "Users"
+            ],
+            "key": "webhooks.delete",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Get Settings",
+            "description": "Get application settings",
+            "path": "/apis/settings",
+            "group": "System",
+            "method": "GET",
+            "type": [
+                "Applications"
+            ],
+            "key": "settings.get",
+            "is_active": true,
+            "is_deleted": false
+        },
+        {
+            "name": "Get Version",
+            "description": "Get application version",
+            "path": "/apis/settings/version",
+            "group": "System",
+            "method": "GET",
+            "type": [
+                "Applications"
+            ],
+            "key": "settings.get.version",
+            "is_active": true,
+            "is_deleted": false
+        }
+    ],
+    "lookups": []
+}

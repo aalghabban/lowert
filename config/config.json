@@ -1,0 +1,90 @@
+{
+	"name": "${APP_NAME}",
+	"description": "Lowert Backend Framework",
+	"mode": "${MODE}",
+	"http_port": "${HTTP_PORT}",
+	"https_port": "${HTTPS_PORT}",
+	"secure": "${IS_SECURE}",
+	"powered_by": "${POWERED_BY}",
+	"connection_string": "${DB}",
+	"body_limit": "${BODY_LIMIT}",
+	"cors_sites": "${CORS_SITES}",
+	"base_url": "${BASE_URL}",
+	"version": "${VERSION}",
+	"email": {
+		"service": "${EMAIL_SERVICE}",
+		"user": "${EMAIL_USER}",
+		"pass": "${EMAIL_PASS}",
+		"port": "${EMAIL_PORT}",
+		"from": "${EMAIL_FROM}"
+	},
+	"otp": {
+		"duration": 10,
+		"length": 6,
+		"development_code": "333333",
+		"default_code": "${DEFAULT_OTP}",
+		"used_for": ["login", "verify_email", "reset_password", "change_email"]
+	},
+	"folders": ["logs", "uploads"],
+	"failed_to_login": {
+		"max_attempts": "${FAILED_LOGIN_MAX_ATTEMPTS}",
+		"lockout_duration": "${FAILED_LOGIN_LOCKOUT_DURATION}",
+		"lockout_duration_unit": "${FAILED_LOGIN_LOCKOUT_DURATION_UNIT}"
+	},
+	"certificates": {
+		"public": "${CERT_PUBLIC}",
+		"private": "${CERT_PRIVATE}"
+	},
+	"password": {
+		"salt_round": 10,
+		"min_length": 8,
+		"regex": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?]).{8,}$"
+	},
+	"regex": {
+		"email": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+		"password": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?]).{8,}$",
+		"url": "^(http|https)://[a-z0-9-]+(\\.[a-z0-9-]+)+([/?].*)?$",
+		"phone": "^(?:\\+966|00966|966|0)?5[0-9]{8}$"
+	},
+	"public_folders": ["public", "uploads"],
+	"audit": {
+		"exclude_urls": [],
+		"mask_body": ["password", "token", "secret"],
+		"exclude_body": ["password", "token", "secret"],
+		"mask_headers": ["authorization", "key", "secret", "x-app-access-token", "x-user-access-token"]
+	},
+	"tokens": {
+		"used_for": ["login", "refresh", "reset_password", "verify_email", "verify_phone"],
+		"enable_multi_login": false,
+		"expiration": {
+			"access_token": {
+				"unit": "minutes",
+				"duration": 480
+			},
+			"refresh_token": {
+				"unit": "days",
+				"duration": 30
+			}
+		}
+	},
+	"masters": {
+		"applications": {
+			"key": "${MASTER_APPLICATION_KEY}",
+			"secret": "${MASTER_APPLICATION_SECRET}",
+			"name": "master",
+			"description": "Master application with access to all APIs"
+		},
+		"users": {
+			"email": "${MASTER_USER_EMAIL}",
+			"password": "${MASTER_USER_PASSWORD}",
+			"name": "${MASTER_USER_NAME}",
+			"full_name": "${MASTER_USER_FULL_NAME}",
+			"phone": "${MASTER_USER_PHONE}"
+		}
+	},
+	"defaults": {
+		"application": {
+			"logo": "default.png"
+		}
+	}
+}
